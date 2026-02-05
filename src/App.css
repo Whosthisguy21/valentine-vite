@@ -39,7 +39,7 @@ body {
 
 /* Card */
 .card {
-  width: min(92%, 420px);
+  width: min(92%, 600px);
   padding: 40px 30px 45px;
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(18px);
@@ -147,6 +147,10 @@ button:active {
   left: 55%;
   background: rgba(255, 255, 255, 0.9);
   color: #777;
+  transition: left 0.18s ease, top 0.18s ease;
+  position: fixed;
+  /* 👈 detach from card */
+  z-index: 1000;
 }
 
 .hint {
@@ -164,6 +168,20 @@ button:active {
   pointer-events: none;
   filter: blur(0.3px);
 }
+
+.image-wrap {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.image-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
 
 @keyframes floatUp {
   from {

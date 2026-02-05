@@ -1,9 +1,14 @@
 import { Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 import { useRef, useEffect } from "react";
-import bgMusic from "./assets/HarryStyles_Aperture.mp3";
+import bgMusic from "./assets/HarryStyles_ApertureFinal.mp3";
+import PressEnter from "./pages/PressEnter";
+import Filler1 from "./pages/Filler1";
+import Filler2 from "./pages/Filler2";
+import Intro from "./pages/Intro";
 import Home from "./pages/Home";
 import Yes from "./pages/Yes";
+import Final from "./pages/Final";
 
 function App() {
   const musicRef = useRef(null);
@@ -14,10 +19,10 @@ function App() {
       if (musicRef.current) {
         musicRef.current.volume = 0.2;
         musicRef.current.play().catch(() => { });
-        window.removeEventListener("click", playMusicOnInteraction);
+        window.removeEventListener("keydown", playMusicOnInteraction);
       }
     };
-    window.addEventListener("click", playMusicOnInteraction);
+    window.addEventListener("keydown", playMusicOnInteraction);
   }, []);
 
   return (
@@ -27,8 +32,13 @@ function App() {
 
       {/* App routes */}
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<PressEnter />} />
+        <Route path="/page-1" element={<Filler1 />} />
+        <Route path="/page-2" element={<Filler2 />} />
+        <Route path="/intro" element={<Intro />} />
+        <Route path="/question" element={<Home />} />
         <Route path="/yes" element={<Yes />} />
+        <Route path="/final" element={<Final />} />
       </Routes>
     </>
   );

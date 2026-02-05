@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
 import "../App.css";
 import Me from "../assets/Me.png";
-import bgMusic from "../assets/HarryStyles_Aperture.mp3";
 import { Link, useNavigate } from "react-router-dom";
 
 function Home() {
@@ -35,11 +34,13 @@ function Home() {
         const noBtn = noBtnRef.current;
         const card = cardRef.current;
 
-        hoverSoundRef.current.currentTime = 0;
-        hoverSoundRef.current.play();
+        if (!noBtn || !card) return;
 
         const cardRect = card.getBoundingClientRect();
         const btnRect = noBtn.getBoundingClientRect();
+
+        // Prevent invalid movement
+        if (cardRect.width === 0 || cardRect.height === 0) return;
 
         const maxX = cardRect.width - btnRect.width - 10;
         const maxY = cardRect.height - btnRect.height - 10;
@@ -80,7 +81,7 @@ function Home() {
                 <button
                     id="no"
                     ref={noBtnRef}
-                    onMouseOver={handleNoHover}
+                    onMouseEnter={handleNoHover}
                 >
                     No 🙈
                 </button>

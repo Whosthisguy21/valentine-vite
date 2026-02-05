@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import Us from "../assets/Us.png"
 import "../App.css";
@@ -8,6 +9,7 @@ function Yes() {
     const cardRef = useRef(null);
     const hoverSoundRef = useRef(null);
     const yesSoundRef = useRef(null);
+    const navigate = useNavigate();
 
     // Floating hearts
     useEffect(() => {
@@ -27,20 +29,35 @@ function Yes() {
         return () => clearInterval(interval);
     }, []);
 
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if (e.key === "Enter") {
+                navigate("/final");
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [navigate]);
+
     return (
         <div className="card" ref={cardRef}>
             <div className="emoji">
                 🧡
-                <img src={Us} style={{ width: "115px", height: "200px" }} alt="Me" />
+                <img src={Us} style={{ width: "130px", height: "200px" }} alt="Me" />
                 💚
             </div>
             <h2>
-                Yay baby!<br />
+                Yay Baby!<br />
                 Thank you for saying Yes!
             </h2>
 
             <div className="hint">
-                Reservations for 2 have been made for the day AFTER the Feb 13th ✨
+                Can't wait to see you on the day AFTER the Feb 13th ✨<br />
+                Press Enter one more time! ➡️
             </div>
 
             {/* Sounds */}
