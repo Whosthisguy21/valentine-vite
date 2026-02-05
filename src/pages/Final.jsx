@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
-import UsFinal from "../assets/UsFinal.jpg"
+import UsFinal from "../assets/UsFinal.JPG"
 import "../App.css";
 
 function Final() {
